@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_wireguard_tunnel/flutter_wireguard_tunnel.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const TunnelApp());
 
