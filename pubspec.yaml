@@ -2,7 +2,7 @@ name: flutter_wireguard_tunnel
 description: >-
   WireGuard tunnel for Flutter on Android and iOS. Start and stop a tunnel
   from Dart, split or full, with the private key made and kept on the device.
-version: 0.1.2
+version: 0.1.3
 repository: https://github.com/orestislef/flutter_wireguard_tunnel
 issue_tracker: https://github.com/orestislef/flutter_wireguard_tunnel/issues
 topics:
@@ -10,6 +10,10 @@ topics:
   - vpn
   - tunnel
   - network
+
+screenshots:
+  - description: The example app, with the tunnel state, the public key of the device and the config.
+    path: screenshots/tunnel.webp
 
 environment:
   sdk: ^3.4.0

@@ -11,6 +11,7 @@ class TunnelApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'flutter_wireguard_tunnel',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       home: const TunnelPage(),
     );
@@ -107,71 +108,86 @@ PersistentKeepalive = 25
   @override
   Widget build(BuildContext context) {
     final up = _state == WireGuardState.up;
+    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(title: const Text('WireGuard tunnel')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('This device', style: Theme.of(context).textTheme.titleSmall),
-          const SizedBox(height: 4),
-          Row(
-            children: [
-              Expanded(
-                child: SelectableText(
-                  _publicKey.isEmpty ? '...' : _publicKey,
-                  style: const TextStyle(fontFamily: 'monospace'),
-                ),
+          Card(
+            color: up ? Colors.green.shade50 : null,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                children: [
+                  Icon(
+                    up ? Icons.vpn_lock : Icons.lock_open,
+                    size: 64,
+                    color: up ? Colors.green : scheme.outline,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    up ? 'Tunnel is up' : 'Tunnel is down',
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      FilledButton.icon(
+                        onPressed: _busy ? null : _start,
+                        icon: Icon(up ? Icons.refresh : Icons.play_arrow),
+                        label: Text(up ? 'Restart' : 'Start'),
+                      ),
+                      const SizedBox(width: 12),
+                      OutlinedButton.icon(
+                        onPressed: _busy || !up ? null : _stop,
+                        icon: const Icon(Icons.stop),
+                        label: const Text('Stop'),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              IconButton(
+            ),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.key),
+              title: const Text('Public key of this device'),
+              subtitle: SelectableText(
+                _publicKey.isEmpty ? '...' : _publicKey,
+                style: const TextStyle(fontFamily: 'monospace'),
+              ),
+              trailing: IconButton(
                 tooltip: 'Copy public key',
                 icon: const Icon(Icons.copy),
                 onPressed: _publicKey.isEmpty
                     ? null
                     : () => Clipboard.setData(ClipboardData(text: _publicKey)),
               ),
-            ],
+            ),
           ),
-          const Text(
-            'Add this public key as a peer on your server. Leave PrivateKey '
-            'out of the config below to use it.',
+          const Padding(
+            padding: EdgeInsets.fromLTRB(4, 8, 4, 16),
+            child: Text(
+              'Add this public key as a peer on your server. Leave PrivateKey '
+              'out of the config below to use it.',
+            ),
           ),
-          const SizedBox(height: 16),
           TextField(
             controller: _config,
-            maxLines: 12,
+            maxLines: 9,
             style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
             decoration: const InputDecoration(
               labelText: 'Config (wg-quick format)',
               border: OutlineInputBorder(),
             ),
           ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Icon(
-                up ? Icons.vpn_lock : Icons.lock_open,
-                color: up ? Colors.green : null,
-              ),
-              const SizedBox(width: 8),
-              Text(up ? 'Up' : 'Down'),
-              const Spacer(),
-              FilledButton(
-                onPressed: _busy ? null : _start,
-                child: Text(up ? 'Restart' : 'Start'),
-              ),
-              const SizedBox(width: 8),
-              OutlinedButton(
-                onPressed: _busy || !up ? null : _stop,
-                child: const Text('Stop'),
-              ),
-            ],
-          ),
           if (_message != null) ...[
             const SizedBox(height: 16),
-            Text(
-              _message!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
+            Text(_message!, style: TextStyle(color: scheme.error)),
           ],
         ],
       ),

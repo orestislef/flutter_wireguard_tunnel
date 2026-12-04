@@ -28,7 +28,7 @@ Other platforms are not supported. `isSupported` is false there and the calls th
 
 ```yaml
 dependencies:
-  flutter_wireguard_tunnel: ^0.1.2
+  flutter_wireguard_tunnel: ^0.1.3
 ```
 
 ### Android

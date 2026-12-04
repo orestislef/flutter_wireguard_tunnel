@@ -1,3 +1,9 @@
+## 0.1.3
+
+- A screenshot for the pub.dev listing.
+- The example app shows the tunnel state and the public key of the device as cards. Its Android project moved to Android Gradle Plugin 9.3.1, Kotlin 2.4.20 and Gradle 9.5.0, which Flutter 3.50 needs to build it.
+- The plugin itself is unchanged.
+
 ## 0.1.2
 
 - Example app on [material_ui](https://pub.dev/packages/material_ui) (`package:material_ui/material_ui.dart`), the Material library that replaced `package:flutter/material.dart` in Flutter 3.47. It now needs Dart 3.13 and Flutter 3.47, and its dependencies are at their latest versions. The plugin itself does not use Material and is unchanged, as are its requirements.
